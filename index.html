@@ -606,6 +606,11 @@
       html[data-hatch-size="watch"] .widget, html[data-hatch-size="watch_round"] .widget { align-items: center; text-align: center; padding: 20px; }
       html[data-hatch-size="watch_round"] .widget .w-row { display: none; }
     </style>
+    <style>/* 嵌在财经工作台内时避让外壳顶部导航胶囊，独立打开不生效 */
+      html.wb-embedded body{padding-top:calc(58px + env(safe-area-inset-top, 0px))}
+      html.wb-embedded .masthead{top:calc(64px + env(safe-area-inset-top, 0px))}
+    </style>
+    <script>if(window.parent!==window)document.documentElement.classList.add('wb-embedded');</script>
   </head>
   <body>
     <!-- ======================= WIDGET ======================= -->
